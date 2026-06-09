@@ -1,0 +1,17 @@
+.w-scroll--css.c-review-list{
+    display: block !important;
+}
+
+.c-card-item__link {
+    width: 600px !important;
+}
+
+.c-webtoapp--fixed,
+.c-benefit-info
+{
+    display: none !important;
+}
+
+.b-fixed{
+    position: relative !important;
+}

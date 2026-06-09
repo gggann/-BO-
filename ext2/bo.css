@@ -1,0 +1,80 @@
+#layFooter_1th,#Header_nav {
+    display: none !important;
+  }
+
+#tmall_grid{
+    height: 55000px !important
+}
+
+#great_link {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  color: rgba(197, 42, 42, 0.925);
+  /* background-color: rgba(255, 255, 255, 0.7); */
+  font-size: 12px;
+  font-weight: bold;
+  padding: 1px 3px;
+  border-radius: 3px;
+  text-decoration: none;
+  pointer-events: auto;
+  z-index: 1000;
+}
+
+#tmall_grid tr td:last-child {
+  position: relative;
+}
+
+
+#tmall_grid tr td:last-child > .batch-open-btn {
+  position: absolute;
+  bottom: 6px;    
+  right: 6px;      
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 12px;
+  cursor: pointer;
+
+  background-color: rgba(43, 134, 20, 0.8);
+  color: #f8f8f8;
+  border: none;
+  border-radius: 3px;
+  z-index: 90002;
+}
+
+
+
+#일괄통과,
+#일괄불합격,
+#반전선택 {
+  display: inline-block;         /* 让 <button> 像块状元素一样排布 */
+
+  color: #fff;
+  border: none;
+  border-radius: 8px;            /* 圆角 */
+  background-color: #6366f1;     /* Fallback 纯色 */
+  background-image: linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);
+  box-shadow: 0 4px 10px rgba(0,0,0,.15);
+  cursor: pointer;
+  transition: transform .1s ease, box-shadow .2s ease;
+}
+
+/* 悬停、按下的小交互 */
+#일괄통과:hover,
+#일괄불합격:hover,
+#반전선택:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+}
+#일괄통과:active,
+#일괄불합격:active,
+#반전선택:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(0,0,0,.18);
+}
+
+/* ------- 针对不同按钮做配色覆盖 ------- */
+/* 通过 id 直接改渐变色就行 */
+#일괄통과   { background-image: linear-gradient(135deg,#28a745 0%,#218838 100%); }
+#일괄불합격 { background-image: linear-gradient(135deg,#dc3545 0%,#c82333 100%); }
+#반전선택   { background-image: linear-gradient(135deg,#ffc107 0%,#e0a800 100%); color:#212529; }

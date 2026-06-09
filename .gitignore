@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# Node
+node_modules/
+
+# Data files (敏感/大文件)
+*.xls
+*.xlsx
+*.csv
+
+# Logs
+logs/
+영상크롤링로그/
+
+# Downloads
+downloads/
+
+# Credentials
+login.txt
+logout.txt
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Claude
+.claude/
+
+# Test/temp
+testtt/
+img이미지크롤링/

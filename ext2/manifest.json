@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "리뷰일괄로 링크 열기",
+  "version": "2",
+  "description": "일괄로 링크를 열어주는 확장 프로그램입니다.",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://bo.11st.co.kr/browsing/*"
+      ],
+      "js": [
+        "bbb/b.js",
+        "js/jquery-3.3.1.min.js",
+        "js/axios.min.js",
+        "vue.min.js",
+        "content.js",
+        "changestyle.js",
+        "changdiv.js"
+      ],
+      "css": [
+        "bo.css",
+        "bbb/b.css"
+      ]
+    },
+    {
+      "matches": [
+        "*://www.11st.co.kr/products/admin/reviews/detail?contNo=*",
+        "*://www.11st.co.kr/browsing/OpenContReviewAction.tmall*"
+      ],
+      "js": [
+        "local_video.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://www.11st.co.kr/products/admin/reviews/detail?contNo=*",
+        "*://www.11st.co.kr/browsing/OpenContReviewAction.tmall*"
+      ],
+      "js": [
+        "video.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://m.11st.co.kr/products/*"
+      ],
+      "css": [
+        "11st.css"
+      ]
+    }
+  ],
+  "permissions": [
+    "tabs",
+    "storage",
+    "activeTab",
+    "cookies",
+    "downloads",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://www.11st.co.kr/*",
+    "*://bo.11st.co.kr/*",
+    "*://10.240.129.13/*",
+    "*://10.240.129.16/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "일괄로 링크 열기",
+    "default_popup": "popup.html"
+  }
+}

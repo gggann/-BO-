@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "name": "11st Review Video Local Player",
+    "version": "1.1",
+    "description": "11st 리뷰 동영상을 로컬 파일로 재생하여 트래픽 절약",
+    "permissions": [],
+    "host_permissions": [
+        "https://www.11st.co.kr/*",
+        "http://www.11st.co.kr/*",
+        "http://10.240.129.13/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.11st.co.kr/products/admin/reviews/detail*",
+                "http://www.11st.co.kr/products/admin/reviews/detail*",
+                "https://www.11st.co.kr/browsing/OpenContReviewAction.tmall*",
+                "http://www.11st.co.kr/browsing/OpenContReviewAction.tmall*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start"
+        }
+    ]
+}

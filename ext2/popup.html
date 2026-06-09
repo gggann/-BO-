@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台批量打开</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f9fafb, #e6e8eb);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 420px;
+      margin: 0;
+      padding: 20px 0;
+    }
+        .container {
+            background-color: #fff;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+        }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      color: #555a66;
+      flex: 0 0 70px;
+      text-align: right;
+      font-size: 15px;
+      user-select: none;
+    }
+
+    .input-group input[type="number"] {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd2d9;
+      border-radius: 6px;
+      font-size: 15px;
+      min-width: 0;
+      transition: border-color 0.3s ease;
+    }
+
+    .input-group input[type="number"]:focus {
+      border-color: #4a90e2;
+      outline: none;
+    }
+
+    .input-group button {
+      background: linear-gradient(90deg, #556ee6, #8b65e6);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(85, 110, 230, 0.4);
+      transition: background 0.3s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .input-group button:hover {
+      background: linear-gradient(90deg, #4459d8, #754acc);
+      box-shadow: 0 4px 10px rgba(68, 89, 216, 0.6);
+    }
+
+    #links {
+      width: 100%;
+      height: 360px;
+      padding: 14px 16px;
+      border: 1.5px solid #cbd2d9;
+      border-radius: 6px;
+      font-size: 15px;
+      resize: vertical;
+      color: #333;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      box-sizing: border-box;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      transition: border-color 0.3s ease;
+    }
+
+    #links:focus {
+      border-color: #4a90e2;
+      outline: none;
+    }
+
+    #linkCounter {
+      text-align: center;
+      font-size: 15px;
+      color: #667085;
+      margin-bottom: 16px;
+      user-select: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <span>일괄링크열기</span>
+
+  <div class="input-group">
+    <label for="delay">지연 (ms):</label>
+    <input type="number" id="delay" value="1000" min="0" />
+    <button id="resetBtn">리셋</button>
+  </div>
+
+  <div class="input-group">
+    <label for="customCount">개수:</label>
+    <input type="number" id="customCount" value="50" min="1" />
+    <button id="openBtn">열기</button>
+  </div>
+
+  <div id="linkCounter">현재 열린 링크 수: 0 / 0</div>
+
+  <div>
+    <label for="links">한행에 url 하나</label>
+    <textarea id="links" placeholder="https://example.com\nhttps://another.com"></textarea>
+  </div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
